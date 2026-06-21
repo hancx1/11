@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>轻记账 · 移动记账本</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- 顶部标题栏 -->
+    <header class="topbar">
+      <span class="brand">轻记账</span>
+      <input type="month" id="monthPicker" class="month-picker" />
+    </header>
+
+    <!-- 页面容器：四个标签页 -->
+    <main class="screen">
+      <!-- 1. 首页 · 总览 -->
+      <section class="page" data-page="home">
+        <div class="overview-card">
+          <div class="ov-label">本月结余（元）</div>
+          <div class="ov-balance" id="ovBalance">0.00</div>
+          <div class="ov-io">
+            <div><span class="dot income"></span>收入 <b id="ovIncome">0.00</b></div>
+            <div><span class="dot expense"></span>支出 <b id="ovExpense">0.00</b></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">支出分类占比</div>
+          <div class="chart-wrap">
+            <canvas id="donut" width="220" height="220"></canvas>
+            <ul class="legend" id="legend"></ul>
+          </div>
+          <div class="empty" id="chartEmpty" hidden>本月暂无支出记录</div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">最近流水</div>
+          <ul class="record-list" id="recentList"></ul>
+        </div>
+      </section>
+
+      <!-- 2. 记一笔 -->
+      <section class="page" data-page="add" hidden>
+        <div class="card">
+          <div class="seg" id="typeSeg">
+            <button class="seg-btn active" data-type="expense">支出</button>
+            <button class="seg-btn" data-type="income">收入</button>
+          </div>
+
+          <label class="field">
+            <span>金额</span>
+            <input type="number" id="amount" inputmode="decimal" placeholder="0.00" />
+          </label>
+
+          <div class="field">
+            <span>分类</span>
+            <div class="cat-grid" id="catGrid"></div>
+          </div>
+
+          <label class="field">
+            <span>日期</span>
+            <input type="date" id="happenDate" />
+          </label>
+
+          <label class="field">
+            <span>备注</span>
+            <input type="text" id="note" maxlength="30" placeholder="选填，30字以内" />
+          </label>
+
+          <button class="primary-btn" id="saveBtn">保存这一笔</button>
+          <div class="form-tip" id="formTip"></div>
+        </div>
+      </section>
+
+      <!-- 3. 明细 -->
+      <section class="page" data-page="detail" hidden>
+        <div class="filter-bar" id="filterBar">
+          <button class="filter-btn active" data-filter="all">全部</button>
+          <button class="filter-btn" data-filter="expense">支出</button>
+          <button class="filter-btn" data-filter="income">收入</button>
+        </div>
+        <ul class="record-list big" id="detailList"></ul>
+        <div class="empty" id="detailEmpty" hidden>暂无记录</div>
+      </section>
+
+      <!-- 4. 统计 -->
+      <section class="page" data-page="stat" hidden>
+        <div class="card">
+          <div class="card-title">本月支出排行</div>
+          <ul class="rank-list" id="rankList"></ul>
+          <div class="empty" id="rankEmpty" hidden>本月暂无支出</div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 底部标签栏 -->
+    <nav class="tabbar">
+      <button class="tab active" data-tab="home"><i>🏠</i><span>首页</span></button>
+      <button class="tab" data-tab="detail"><i>📋</i><span>明细</span></button>
+      <button class="tab add-tab" data-tab="add"><i>＋</i></button>
+      <button class="tab" data-tab="stat"><i>📊</i><span>统计</span></button>
+      <button class="tab" data-tab="me" disabled><i>👤</i><span>我的</span></button>
+    </nav>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
